@@ -1,0 +1,32 @@
+<table class="table-striped table-bordered table container" >
+  <thead>
+    <tr>
+      <td>Id</td>
+      <td>Name  </td>
+      <td>Salary</td>
+      <td>gender</td>
+      <td>Edit</td>
+      <td>Delete</td>
+    </tr>
+  </thead>
+  <tbody>
+    @for(emp of employees;track $index){
+      <tr>
+        <td>{{emp.empId}}</td>
+        <td>{{emp.empName}}  </td>
+        <td>{{emp.salary}}</td>
+        <td>{{emp.gender|gender}}</td>
+        <td><button class="button" (click)="editEmployee(emp.empId)"><fa-icon [icon]="faEdit"></fa-icon></button></td>
+        <td><button class="button" (click)="deleteEmployee(emp.empId)"><fa-icon [icon]="faTrash"></fa-icon></button></td>
+      </tr>
+    }
+  </tbody>
+</table>
+<button class="btn btn-primary mb-3" (click)="addEmployee()">Add Employee</button>
+
+@if(addemployee){
+  <app-forms (endEvent)="added($event)" [editedEmployee]="editEmployees" > </app-forms>
+}
+
+
+

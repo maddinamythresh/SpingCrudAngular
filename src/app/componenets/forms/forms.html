@@ -1,0 +1,43 @@
+<div class="container mt-3">
+  
+
+  <form #empForm="ngForm" (ngSubmit)="saveEmployee(empForm.value)" class="d-flex flex-wrap flex-col align-items-center gap-3">
+
+    <div class="form-group d-flex align-items-center gap-2">
+      <label for="name" class="text-primary mb-0">Name:</label>
+      <input type="text" class="form-control" value="employee.empName" name="empName" [(ngModel)]="employees.empName" #empName="ngModel" ngModel id="name" placeholder="Enter name" style="width:180px;" required>
+    </div>
+
+    @if(empName.hasError('required') && empName.touched){
+      <p class="text-danger">Name is required</p>
+
+    }
+    <div class="form-group d-flex align-items-center gap-2">
+      <label for="salary" class="text-primary mb-0">Salary:</label>
+      <input type="number" class="form-control" name="salary" [(ngModel)]="employees.salary" #empSalary="ngModel" ngModel id="salary" placeholder="Enter salary" style="width:120px;" required>
+    </div>
+    @if(empSalary.hasError('required') && empSalary.touched){
+      <p class="text-danger">Salary is required</p>
+    }
+
+    <div class="form-group d-flex align-items-center gap-2">
+      <label class="text-primary mb-0">Gender:</label>
+      <div class="form-check form-check-inline">
+        <input type="radio" name="gender" #empGender="ngModel" ngModel [(ngModel)]="employees.gender" [value]="true" id="male" required>
+        <label class="form-check-label" for="male">Male</label>
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="radio"  name="gender" #empGender="ngModel" ngModel [(ngModel)]="employees.gender" [value]="false" id="female" required>
+        <label class="form-check-label" for="female">Female</label>
+      </div>
+    </div>
+    @if(empGender.hasError('required') && empGender.touched){
+      <p class="text-danger">Gender is required</p>
+    }
+
+    <button type="submit" class="btn btn-success " [disabled]="empForm.invalid">Submit</button>
+  </form>
+
+  <pre class="mt-3 bg-light p-2 rounded">{{ empForm.value | json }}</pre>
+
+</div>
